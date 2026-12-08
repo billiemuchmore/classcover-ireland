@@ -220,13 +220,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <h2>Get access to training</h2>
               <p>Tell us who you are and we will take you straight there.</p>
 
-              <!-- Interim Typeform, standing in until the HubSpot form is ready.
-                   main.js turns this into a popup, passes the UTMs through, and
-                   redirects the parent window to the videos page on submit. It
-                   deliberately does not fire the Pixel/GA4 conversion: this gates
-                   training, it is not an expression of interest. -->
+              <!-- HubSpot form (IE – School Training Access). main.js opens it in a
+                   modal; HubSpot sends the visitor to the videos page on submit.
+                   Not a conversion: it gates training. -->
               <a id="tp-access" class="tp-btn tp-btn-block"
-                 href="https://rtcon.typeform.com/to/KLkgh47M">Get access</a>
+                 href="#get-access" data-hs-form="training">Get access</a>
 
               <p class="tp-form-note">We use these details to send you setup help and to record who has been trained. See our <a href="/privacy">privacy policy</a>.</p>
             </div>

@@ -185,16 +185,9 @@
   var FORMS = {
     EHewmpE4: { id: 'EHewmpE4', type: 'school_pilot', name: 'Ireland Schools Pilot' },
     ipkaJI47: { id: 'ipkaJI47', type: 'waitlist',     name: 'Ireland Waitlist' },
-    cgg2vCHU: { id: 'cgg2vCHU', type: 'webinar_feedback', name: 'Webinar Feedback' },
-    // School training access. Interim stand-in for a HubSpot form. Deliberately
-    // NOT a conversion: it gates training, it is not an expression of interest,
-    // so firing the Pixel/GA4 conversion here would pollute the EOI numbers.
-    KLkgh47M: { id: 'KLkgh47M', type: 'school_training', name: 'School Training Access',
-                       redirectTo: '/schools/how-to/videos/' },
-    // Demo lead magnet. Same treatment as the training gate: not a conversion,
-    // it gates content rather than capturing an expression of interest.
-    xCXgyhcg: { id: 'xCXgyhcg', type: 'demo_access', name: 'Demo Access',
-                redirectTo: '/demo/watch/' }
+    cgg2vCHU: { id: 'cgg2vCHU', type: 'webinar_feedback', name: 'Webinar Feedback' }
+    // School training access (KLkgh47M) and the demo gate (xCXgyhcg) moved to
+    // HubSpot in Dec 2026. See the HubSpot school forms block below.
   };
 
   var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
@@ -830,4 +823,246 @@
       send('video_complete', p);
     });
   }
+})();
+
+// ----------------------------------------------------------
+// HubSpot school forms (Dec 2026). Replace the school-side Typeforms.
+// Any element with data-hs-form="<key>" opens a branded modal holding the
+// HubSpot form. Portal 443147068 lives in HubSpot's ap1 (Australia) region.
+//
+// - Uses the v2 embed (hbspt.forms.create). These are legacy-editor forms
+//   (built through the Forms API), which the v4 embed cannot load: it
+//   returns "Form not found". v2 draws the form in a same-origin iframe;
+//   css: '' drops HubSpot's theme and styleFrame() links /hubspot-form.css
+//   in instead. The modal around it is .hsm in styles.css.
+// - The HubSpot script loads only when a visitor clicks to open a form, so
+//   nothing from HubSpot runs on page load (consent stays with CookieYes).
+// - Hidden UTM fields are filled from sessionStorage cc_utms, falling back
+//   to the URL query string. lead_magnet is prefilled inside each form.
+// - Each form redirects after submit from its own HubSpot settings. Do not
+//   add a redirect here.
+// - After a successful submit, posts form + school + county (nothing else)
+//   to /api/form-alert, which sends the Slack alert.
+// - Schools only. Never point a sub or SNA journey at these forms.
+// ----------------------------------------------------------
+(function () {
+  'use strict';
+
+  var PORTAL_ID = '443147068';
+  var REGION = 'ap1';
+  var SCRIPT_SRC = 'https://js-' + REGION + '.hsforms.net/forms/embed/v2.js';
+  var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+
+  var HS_FORMS = {
+    infopack:   { id: 'd38a6561-5c70-4db9-8872-391531b1d6df', title: 'Get the infopack' },
+    demo:       { id: '4829ede3-5fd5-4e36-a54b-64a106eec257', title: 'Watch the demo' },
+    calculator: { id: '7eeacad4-cd9b-439b-8ce2-48be3eef1a11', title: 'Run the numbers' },
+    training:   { id: '784b8531-6c73-49b7-8f09-68860784f07c', title: 'Get access to training' },
+    replay:     { id: '66e313a9-2325-484a-b04b-cdc329730d04', title: 'Watch the replay' }
+  };
+
+  function utmValues() {
+    var stored = {};
+    try { stored = JSON.parse(sessionStorage.getItem('cc_utms') || '{}') || {}; } catch (e) {}
+    var params = new URLSearchParams(window.location.search);
+    var out = {};
+    UTM_KEYS.forEach(function (k) {
+      var v = stored[k] || params.get(k);
+      if (v) out[k] = String(v).slice(0, 250);
+    });
+    return out;
+  }
+
+  // --- Load the v2 embed script once, on first open ---
+  var scriptState = 'idle'; // idle | loading | loaded | failed
+  var waiting = [];
+  function withHubSpot(cb, onFail) {
+    if (scriptState === 'loaded') return cb();
+    if (scriptState === 'failed') return onFail();
+    waiting.push(cb);
+    if (scriptState === 'loading') return;
+    scriptState = 'loading';
+    var s = document.createElement('script');
+    s.src = SCRIPT_SRC;
+    s.async = true;
+    s.onload = function () {
+      scriptState = 'loaded';
+      waiting.splice(0).forEach(function (fn) { fn(); });
+    };
+    s.onerror = function () { scriptState = 'failed'; waiting = []; onFail(); };
+    document.head.appendChild(s);
+  }
+
+  var dialogs = {};
+  function buildDialog(key, cfg) {
+    var dlg = document.createElement('dialog');
+    dlg.className = 'hsm';
+    dlg.setAttribute('aria-labelledby', 'hsm-title-' + key);
+    dlg.innerHTML =
+      '<div class="hsm-card">' +
+        '<div class="hsm-head">' +
+          '<h2 class="hsm-title" id="hsm-title-' + key + '"></h2>' +
+          '<button type="button" class="hsm-close" aria-label="Close">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+          '</button>' +
+        '</div>' +
+        '<div class="hsm-body">' +
+          '<div class="hsm-skeleton" aria-hidden="true"><span></span><span></span><span></span><span></span><span class="hsm-skel-btn"></span></div>' +
+          '<div class="hsm-error" hidden>The form didn’t load. Please refresh the page and try again.</div>' +
+          '<div class="hsm-form" id="hsm-form-' + key + '"></div>' +
+        '</div>' +
+      '</div>';
+    dlg.querySelector('.hsm-title').textContent = cfg.title;
+    dlg.querySelector('.hsm-close').addEventListener('click', function () { dlg.close(); });
+    // A click on the backdrop (outside the card) closes.
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () {
+      document.documentElement.classList.remove('hsm-lock');
+      if (dlg._trigger && dlg._trigger.focus) dlg._trigger.focus({ preventScroll: true });
+    });
+    document.body.appendChild(dlg);
+    return dlg;
+  }
+
+  function showFailed(dlg) {
+    if (dlg.classList.contains('is-ready')) return;
+    dlg.classList.add('is-failed');
+    dlg.querySelector('.hsm-error').hidden = false;
+  }
+
+  // The v2 embed draws the form inside a same-origin iframe, so page CSS
+  // can't reach it. Link Poppins and /hubspot-form.css into that iframe.
+  function styleFrame(formEl) {
+    var doc = formEl && formEl.ownerDocument;
+    if (!doc || doc === document || doc.getElementById('cc-hsf-css')) return;
+    [
+      'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap',
+      location.origin + '/hubspot-form.css'
+    ].forEach(function (href, i) {
+      var l = doc.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = href;
+      if (i === 1) l.id = 'cc-hsf-css';
+      doc.head.appendChild(l);
+    });
+    // HubSpot sizes the iframe before our styles land, and again only on its
+    // own events. Keep it matched to the form so nothing is clipped (error
+    // messages included).
+    var frame = doc.defaultView && doc.defaultView.frameElement;
+    if (frame && doc.body && 'ResizeObserver' in window) {
+      new ResizeObserver(function () {
+        requestAnimationFrame(function () {
+          frame.style.height = doc.body.scrollHeight + 'px';
+        });
+      }).observe(doc.body);
+    }
+  }
+
+  function markReady(dlg, formEl) {
+    styleFrame(formEl);
+    // Escape inside the iframe never reaches the dialog, so close it here.
+    var doc = formEl.ownerDocument;
+    if (doc !== document && !doc._ccEsc) {
+      doc._ccEsc = true;
+      doc.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') dlg.close();
+      });
+    }
+    var utms = utmValues();
+    Object.keys(utms).forEach(function (k) {
+      var input = formEl.querySelector('input[name="' + k + '"]');
+      if (input) {
+        input.value = utms[k];
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+    dlg.classList.add('is-ready');
+    dlg.classList.remove('is-failed');
+    dlg.querySelector('.hsm-error').hidden = true;
+    var first = formEl.querySelector('input:not([type="hidden"]), select, textarea');
+    if (first && dlg.open) first.focus({ preventScroll: true });
+  }
+
+  function renderForm(key, cfg, dlg) {
+    if (dlg._rendered) return;
+    dlg._rendered = true;
+    window.hbspt.forms.create({
+      region: REGION,
+      portalId: PORTAL_ID,
+      formId: cfg.id,
+      target: '#hsm-form-' + key,
+      css: '',
+      onFormReady: function (form) {
+        // v2 hands over a jQuery object or a plain element, depending on
+        // whether jQuery is on the page.
+        var el = form && form.jquery ? form[0] : form;
+        if (el) markReady(dlg, el);
+      },
+      // Read the two alert fields just before HubSpot sends the form...
+      onFormSubmit: function (form) {
+        var el = form && form.jquery ? form[0] : form;
+        dlg._alert = readAlertFields(el);
+      },
+      // ...and alert Slack only once HubSpot confirms a successful submit.
+      onFormSubmitted: function (form, data) {
+        var vals = data && data.submissionValues;
+        var a = dlg._alert || {};
+        if (vals) a = { school: vals.company || a.school, county: vals.county || a.county };
+        sendAlert(key, a);
+      }
+    });
+  }
+
+  function readAlertFields(el) {
+    if (!el || !el.querySelector) return {};
+    var school = el.querySelector('[name="company"]');
+    var county = el.querySelector('[name="county"]');
+    return { school: school ? school.value : '', county: county ? county.value : '' };
+  }
+
+  // Slack alert via /api/form-alert. Form + school + county ONLY: never a
+  // person's name, email or phone. Once per page load per form. sendBeacon
+  // survives HubSpot's redirect straight after submit.
+  var alerted = {};
+  function sendAlert(key, a) {
+    if (alerted[key] || !a || !a.school) return;
+    alerted[key] = true;
+    var payload = { form: key, school: String(a.school).slice(0, 200) };
+    if (key !== 'training' && a.county) payload.county = String(a.county);
+    var body = JSON.stringify(payload);
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/form-alert', new Blob([body], { type: 'application/json' }));
+      } else {
+        fetch('/api/form-alert', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: body,
+          keepalive: true
+        });
+      }
+    } catch (e) {}
+  }
+
+  function openForm(key, trigger) {
+    var cfg = HS_FORMS[key];
+    if (!cfg) return;
+    var dlg = dialogs[key] || (dialogs[key] = buildDialog(key, cfg));
+    dlg._trigger = trigger;
+    document.documentElement.classList.add('hsm-lock');
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    withHubSpot(function () { renderForm(key, cfg, dlg); }, function () { showFailed(dlg); });
+    // HubSpot can also fail after its script loads (blocked request, outage).
+    // If the form isn't ready in 15s, say so rather than shimmer forever.
+    if (!dlg._timer) {
+      dlg._timer = setTimeout(function () { showFailed(dlg); }, 15000);
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest && e.target.closest('[data-hs-form]');
+    if (!t) return;
+    e.preventDefault();
+    openForm(t.getAttribute('data-hs-form'), t);
+  });
 })();

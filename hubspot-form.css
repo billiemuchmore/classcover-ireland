@@ -1,0 +1,121 @@
+/* ==========================================================
+   HubSpot school forms (Dec 2026), inside HubSpot's form iframe.
+   main.js links this file into the iframe once the form is ready,
+   so it styles only the form. The modal around it is in styles.css.
+   ========================================================== */
+html, body { margin: 0; padding: 0; background: transparent; }
+body { font-family: 'Poppins', sans-serif; -webkit-font-smoothing: antialiased; }
+form { margin: 0; padding-bottom: 10px; }
+.hs-form { font-family: 'Poppins', sans-serif; font-size: 15px; color: #1b1035; }
+fieldset { max-width: none !important; border: 0; margin: 0; padding: 0; min-width: 0; }
+fieldset.form-columns-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+fieldset.form-columns-2 .hs-form-field { width: auto !important; float: none !important; }
+fieldset .input { margin-right: 0 !important; }
+.hs-form-field { margin: 0 0 14px; }
+.hs-form-field > label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1b1035;
+}
+.hs-form-required { color: #7B5CC1; margin-left: 2px; }
+.hs-field-desc { font-size: 13px; color: #4a4363; margin: -2px 0 6px; }
+.hs-input:not([type="checkbox"]):not([type="radio"]) {
+  box-sizing: border-box;
+  width: 100% !important;
+  font: inherit;
+  font-size: 15px;
+  color: #1b1035;
+  background: #faf9fe;
+  border: 1.5px solid #d8d0f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  min-height: 48px;
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+select.hs-input.hs-input:not([type="checkbox"]) {
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233A0CA3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+}
+.hs-input::placeholder { color: #8f88a8; }
+.hs-input:not([type="checkbox"]):not([type="radio"]):focus {
+  outline: none;
+  border-color: #3A0CA3;
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(123, 92, 193, 0.18);
+}
+.hs-input.invalid.error { border-color: #b42318; }
+.hs-error-msgs { list-style: none; margin: 6px 0 0; padding: 0; }
+.hs-form .hs-error-msgs label,
+.hs-form .hs-error-msg { display: block; margin: 0; font-size: 13px; font-weight: 500; color: #b42318 !important; }
+.hs_error_rollup { display: none; }
+
+/* Consent ticks */
+.legal-consent-container {
+  margin: 6px 0 4px;
+  padding: 16px 16px 4px;
+  background: #f6f3fd;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #4a4363;
+}
+.legal-consent-container p { margin: 0 0 12px; }
+.legal-consent-container .hs-richtext { margin-bottom: 10px; }
+.legal-consent-container .hs-form-field { margin-bottom: 12px; }
+.inputs-list { list-style: none; margin: 0; padding: 0; }
+.inputs-list label span { margin: 0 !important; padding: 0 !important; }
+.inputs-list label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 500;
+  font-size: 13.5px;
+  color: #1b1035;
+  cursor: pointer;
+}
+input[type="checkbox"] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: #3A0CA3;
+  cursor: pointer;
+}
+a { color: #3A0CA3; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Submit */
+.hs_submit { margin-top: 18px; }
+.hs-button {
+  width: 100%;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: #3A0CA3;
+  border: 0;
+  border-radius: 999px;
+  padding: 15px 30px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(58, 12, 163, 0.28);
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.hs-button:hover { transform: translateY(-1px); background: #2f0987; box-shadow: 0 14px 30px rgba(58, 12, 163, 0.34); }
+.hs-button:focus-visible { outline: 3px solid #BE76F4; outline-offset: 3px; }
+.submitted-message { font-size: 15px; color: #1b1035; }
+
+@media (max-width: 380px) {
+  fieldset.form-columns-2 { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hs-button, .hs-input { transition: none; }
+  .hs-button:hover { transform: none; }
+}
