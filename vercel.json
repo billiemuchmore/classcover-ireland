@@ -13,12 +13,17 @@
     },
     {
       "source": "/schools/infopack-into",
-      "destination": "/morning-scramble",
+      "destination": "/schools/infopack/",
+      "permanent": true
+    },
+    {
+      "source": "/schools/infopack-into/",
+      "destination": "/schools/infopack/",
       "permanent": true
     },
     {
       "source": "/schools/infopack-into/:path*",
-      "destination": "/morning-scramble",
+      "destination": "/schools/infopack/",
       "permanent": true
     },
     {
