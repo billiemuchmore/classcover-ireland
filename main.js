@@ -536,6 +536,38 @@
     }, true);
   }
   wireSchoolSignupClicks();
+
+  // --- Report downloads (plain link tracking, not a conversion) ---
+  // Any link carrying data-report-download (e.g. the Morning Scramble
+  // report PDF on /morning-scramble/) fires GA4 "report_download" with
+  // the file name and which button was used (the attribute's value:
+  // hero, hero-cover, closing). Every click counts, so the totals are
+  // download clicks. No Meta event: the report is free and ungated, so
+  // it is deliberately not a lead. GA4's own automatic file_download
+  // event may also fire; report this one, which carries the placement.
+  function wireReportDownloads() {
+    document.addEventListener('click', function (e) {
+      if (!e.target || !e.target.closest) return;
+      var a = e.target.closest('a[data-report-download]');
+      if (!a) return;
+      var file = (a.getAttribute('href') || '').split('/').pop();
+      var placement = a.getAttribute('data-report-download') || 'unknown';
+      var params = {
+        event_category: 'report',
+        event_label: file,
+        file_name: file,
+        link_placement: placement,
+        page_path: location.pathname,
+        transport_type: 'beacon'
+      };
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'report_download', params);
+      }
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'report_download', file_name: file, link_placement: placement });
+    }, true);
+  }
+  wireReportDownloads();
 })();
 
 // ------------------------------------------------------------
