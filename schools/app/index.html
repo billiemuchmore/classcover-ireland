@@ -172,15 +172,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .ap-lede { color: rgba(255,255,255,.84); font-size: 18px; line-height: 1.65; max-width: 520px; margin: 0 0 32px; animation: ap-rise .6s var(--ease) both .12s; }
     .ap-lede strong { color: #fff; font-weight: 600; }
     .ap-hero .ap-stores { animation: ap-rise .6s var(--ease) both .18s; }
-    .ap-watch {
-      display: inline-flex; align-items: center; gap: 12px; margin-top: 28px;
-      color: #fff; font-weight: 600; font-size: 15px; text-decoration: none;
+    .ap-guide {
+      display: flex; align-items: center; gap: 16px; margin-top: 28px; max-width: 460px;
+      padding: 14px 20px 14px 14px; border-radius: 20px; text-decoration: none; color: #fff;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22);
+      transition: background .2s ease, border-color .2s ease, transform .2s var(--ease);
       animation: ap-rise .6s var(--ease) both .24s;
     }
-    .ap-watch .play { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.24); transition: background .2s ease, transform .2s var(--ease); }
-    .ap-watch .play svg { width: 13px; height: 13px; fill: #fff; margin-left: 2px; }
-    .ap-watch:hover .play { background: rgba(255,255,255,.24); transform: scale(1.06); }
-    .ap-watch span.len { color: rgba(255,255,255,.66); font-weight: 500; }
+    .ap-guide:hover { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.4); transform: translateY(-2px); }
+    .ap-guide:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .ap-guide .play { flex: 0 0 52px; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); box-shadow: 0 0 0 6px rgba(194,145,252,.22); animation: ap-ring 2.4s ease-out infinite; }
+    .ap-guide .play svg { width: 18px; height: 18px; fill: var(--deep); margin-left: 3px; }
+    @keyframes ap-ring { 0% { box-shadow: 0 0 0 0 rgba(194,145,252,.55); } 100% { box-shadow: 0 0 0 14px rgba(194,145,252,0); } }
+    .ap-guide .txt { flex: 1; min-width: 0; }
+    .ap-guide b { display: block; font-size: 17px; font-weight: 700; line-height: 1.3; }
+    .ap-guide .txt span { display: block; font-size: 14.5px; color: rgba(255,255,255,.76); line-height: 1.4; margin-top: 2px; }
+    .ap-guide .arrow { flex: 0 0 20px; width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: .8; transition: transform .25s var(--ease); }
+    .ap-guide:hover .arrow { transform: translateY(3px); }
     @keyframes ap-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
     /* Phone, rebuilt in HTML so the UI stays sharp */
@@ -229,7 +237,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     /* Notification that lands when someone accepts */
     .ap-toast {
-      position: absolute; z-index: 2; top: 96px; left: 112px;
+      position: absolute; z-index: 2; top: 96px; left: 92px;
       width: 268px; display: flex; gap: 11px; align-items: flex-start;
       padding: 12px 14px; border-radius: 18px;
       background: rgba(255,255,255,.94); color: var(--ink);
@@ -291,8 +299,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .ap-steps { background: var(--tint-2); position: relative; overflow: hidden; }
     .ap-steps-head { text-align: center; max-width: 640px; margin: 0 auto 64px; }
     .ap-steps-head .ap-intro { margin: 0 auto; }
-    .ap-steplist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; position: relative; counter-reset: s; }
-    .ap-steplist::before { content: ""; position: absolute; top: 33px; left: 16%; right: 16%; height: 2px; background: repeating-linear-gradient(90deg, #CDBFEF 0 8px, transparent 8px 16px); }
+    .ap-steplist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 40px 32px; position: relative; counter-reset: s; }
+    .ap-steplist::before { content: ""; position: absolute; top: 33px; left: 12%; right: 12%; height: 2px; background: repeating-linear-gradient(90deg, #CDBFEF 0 8px, transparent 8px 16px); }
+    @media (max-width: 979px) { .ap-steplist { grid-template-columns: repeat(2, 1fr); } .ap-steplist::before { display: none; } }
+    .ap-step-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; font-size: 15px; font-weight: 600; color: var(--purple); text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+    .ap-step-link svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--ease); }
+    .ap-step-link:hover svg { transform: translateX(4px); }
     .ap-step { position: relative; text-align: center; counter-increment: s; }
     .ap-num {
       position: relative; width: 68px; height: 68px; margin: 0 auto 24px; border-radius: 22px;
@@ -390,7 +402,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .ap-close-btns .ap-btn { flex: 1 1 100%; justify-content: center; font-size: 15px; padding: 15px 20px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .ap-pill, .ap-hero h1, .ap-lede, .ap-hero .ap-stores, .ap-watch, .ap-stage { animation: none; }
+      .ap-pill, .ap-hero h1, .ap-lede, .ap-hero .ap-stores, .ap-guide, .ap-guide .play, .ap-stage { animation: none; }
       .ap-pill .dot, .ap-orbit .ring { animation: none; }
       .ap-toast { transition: none; }
       .ap-js .ap-reveal { opacity: 1; transform: none; transition: none; }
@@ -448,7 +460,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a class="ap-store" data-app-audience="school" href="https://apps.apple.com/ie/app/classcover/id543437097" aria-label="Download ClassCover on the App Store"><img src="/images/badge-app-store.png" alt="Download on the App Store" width="359" height="120" /></a>
             <a class="ap-store" data-app-audience="school" href="https://play.google.com/store/apps/details?id=com.classcover.classcovertouch2" aria-label="Get ClassCover on Google Play"><img src="/images/badge-google-play.png" alt="Get it on Google Play" width="403" height="120" /></a>
           </div>
-          <a class="ap-watch" href="#how-it-works" data-needs-video="training"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>See how to book <span class="len">2 min</span></a>
+          <a class="ap-guide" href="#how-it-works" data-needs-video="training">
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+            <span class="txt"><b>Watch how to use the app</b><span>Your first booking, step by step. 2 min 35.</span></span>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
         </div>
 
         <div class="ap-stage" aria-hidden="true">
@@ -532,8 +548,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="ap-wrap ap-train-grid">
         <div class="ap-reveal">
           <p class="ap-len"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 min 35</p>
-          <h2 class="ap-h2">See how to book from your phone</h2>
-          <p class="ap-intro">Louise walks you through a booking in the app, from start to finish.</p>
+          <h2 class="ap-h2">How to book a sub in the app</h2>
+          <p class="ap-intro">Watch this before your first booking from your phone. Louise shows you every step, from picking the day to seeing who's accepted.</p>
           <ul class="ap-covers">
             <li>Setting the day, the times and the role</li>
             <li>Choosing people from your list</li>
@@ -551,8 +567,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="ap-section ap-steps">
       <div class="ap-wrap">
         <div class="ap-steps-head ap-reveal">
-          <h2 class="ap-h2">Up and running in three steps</h2>
-          <p class="ap-intro">It takes a couple of minutes, and you only do it once.</p>
+          <h2 class="ap-h2">Get set up</h2>
+          <p class="ap-intro">A few minutes, once, and you're ready for the next sick call.</p>
         </div>
         <ol class="ap-steplist">
           <li class="ap-step ap-reveal">
@@ -569,6 +585,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span class="ap-num" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span>
             <h3>Turn on notifications</h3>
             <p>Allow notifications when the app asks, so you hear the moment someone accepts.</p>
+          </li>
+          <li class="ap-step ap-reveal" data-needs-video="training">
+            <span class="ap-num" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/></svg></span>
+            <h3>Watch how to book</h3>
+            <p>Louise takes you through your first booking in the app, step by step.</p>
+            <a class="ap-step-link" href="#how-it-works">Watch the video <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </li>
         </ol>
       </div>
