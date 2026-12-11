@@ -2990,3 +2990,140 @@ html.hsm-lock { overflow: hidden; }
   .hsm-skeleton span { animation: none; }
   .hsm-close:hover { transform: none; }
 }
+
+/* ==========================================================
+   Report strip: points to /morning-scramble/ (Dec 2026)
+   Shared by the homepage and /schools. One dark card: the
+   report cover tilted on the left, the pitch and a button on
+   the right. Stacks on mobile.
+   ========================================================== */
+.report-strip { padding: 56px 0; }
+.report-strip-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 26px;
+  align-items: center;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 34px 26px 36px;
+  border-radius: 26px;
+  color: #ffffff;
+  text-decoration: none;
+  background:
+    radial-gradient(520px 300px at 100% 0%, rgba(190,118,244,.42), transparent 62%),
+    linear-gradient(150deg, #3A0CA3 0%, #250564 100%);
+  box-shadow: 0 30px 60px -32px rgba(58,12,163,.65);
+  transition: transform .3s cubic-bezier(.22,.68,.32,1), box-shadow .3s ease;
+}
+.report-strip-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 25%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 25%, #000 100%);
+  pointer-events: none;
+}
+.report-strip-card > * { position: relative; }
+.report-strip-card:hover { transform: translateY(-4px); box-shadow: 0 36px 70px -32px rgba(58,12,163,.75); }
+.report-strip-cover {
+  width: 120px;
+  height: auto;
+  border-radius: 5px;
+  transform: rotate(-6deg);
+  box-shadow: 0 20px 40px -16px rgba(0,0,0,.6);
+  transition: transform .45s cubic-bezier(.22,.68,.32,1);
+}
+.report-strip-card:hover .report-strip-cover { transform: rotate(-2deg) scale(1.04); }
+.report-strip-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #C291FC;
+  margin-bottom: 10px;
+}
+.report-strip-kicker::before {
+  content: "";
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #C291FC;
+}
+.report-strip-title {
+  display: block;
+  font-size: clamp(22px, 2.8vw, 30px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+.report-strip-text {
+  display: block;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255,255,255,.82);
+  max-width: 52ch;
+}
+.report-strip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  white-space: nowrap;
+  background: #ffffff;
+  color: #3A0CA3;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 14px 24px;
+  border-radius: 99px;
+}
+.report-strip-btn svg {
+  width: 18px; height: 18px;
+  stroke: currentColor; fill: none; stroke-width: 2.4;
+  stroke-linecap: round; stroke-linejoin: round;
+  transition: transform .25s ease;
+}
+.report-strip-card:hover .report-strip-btn svg { transform: translateX(4px); }
+.report-strip-card:focus-visible { outline: 3px solid #C291FC; outline-offset: 4px; }
+@media (min-width: 760px) {
+  .report-strip-card {
+    grid-template-columns: auto 1fr auto;
+    gap: 34px;
+    padding: 30px 40px 30px 44px;
+  }
+  .report-strip-cover { width: 112px; margin: -6px 0; }
+  .report-strip-btn { justify-self: end; }
+}
+/* Mobile: a compact row (small cover beside title + text link) */
+@media (max-width: 759px) {
+  .report-strip { padding: 28px 0; }
+  .report-strip-card {
+    grid-template-columns: 58px 1fr;
+    column-gap: 18px;
+    row-gap: 0;
+    padding: 18px 20px;
+    border-radius: 20px;
+  }
+  .report-strip-cover { width: 58px; grid-row: span 2; transform: rotate(-5deg); }
+  .report-strip-kicker { font-size: 10.5px; margin-bottom: 4px; }
+  .report-strip-title { font-size: 17px; margin-bottom: 6px; }
+  .report-strip-text { display: none; }
+  .report-strip-btn {
+    grid-column: 2;
+    background: none;
+    color: #ffffff;
+    padding: 0;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .report-strip-btn svg { width: 15px; height: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .report-strip-card, .report-strip-cover, .report-strip-btn svg { transition: none; }
+}
