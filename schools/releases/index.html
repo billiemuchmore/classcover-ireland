@@ -427,7 +427,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   status: "up-next" | "in-development" | "in-testing" | "in-design" | "planned" | "released"
   origin: "planned" (was already on our roadmap) | "feedback" (new, based on school feedback) | leave out for no tag
-  icon:   "doc" | "msg" | "shield" | "filter" | "phone" | "school" | "desktop"
+  icon:   "doc" | "msg" | "shield" | "filter" | "phone" | "school" | "desktop" | "call" | "list" | "users"
   link:   optional { "href": "/page/", "label": "Button text" } shown as a button under the points
   ================================================================
   -->
@@ -440,58 +440,55 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       "icon": "msg",
       "summary": "Start a vetting chat with any sub or SNA who's asked to join your list.",
       "points": [
-        "Request their documents, and view and download them right in the chat",
+        "Ask for their Garda vetting disclosure or other documents, then view and download them right in the chat",
         "Approve them onto your list without leaving the conversation",
-        "All your conversations in one inbox, so you can see who's replied",
+        "All your conversations in one inbox, plus a morning email when someone's replied",
         "Brief your booked sub on the class before they arrive",
         "Messages are encrypted"
       ],
       "demo": "chat"
     },
     {
-      "title": "Sub call outs",
-      "status": "in-development",
-      "icon": "call",
-      "summary": "Show subs and SNAs near you that you're actively looking to grow your list. The ones keen to join more school lists reply with their documents attached, and you add them on the spot.",
-      "points": [
-        "Post a call out whenever you need more subs or SNAs on your list",
-        "Subs reply with their Teaching Council e-card, Garda vetting disclosure, Statutory Declaration and Children First certificate",
-        "Add them to your list in one click and book them straight away"
-      ]
-    },
-    {
       "title": "Documents on every sub profile",
       "origin": "feedback",
       "status": "in-testing",
       "icon": "doc",
-      "summary": "Everything you need to approve a sub, on their profile. No more chasing documents by text or email.",
+      "summary": "See each teacher's Teaching Council details on their profile, along with any documents they've chosen to share with schools.",
       "points": [
-        "Teaching Council number, expiry date and registration certificate",
-        "Garda vetting confirmation, Statutory Declaration and Children First certificate",
-        "Subs already on ClassCover will be asked to add theirs"
+        "Teaching Council number, expiry date and e-card for every teacher",
+        "Statutory Declaration and Children First certificate, where the sub has added them",
+        "Need their Garda vetting disclosure? Ask for it in a vetting chat"
       ]
     },
     {
-      "title": "ClassCover TCN Verified tick of approval",
-      "origin": "feedback",
-      "status": "in-design",
-      "icon": "shield",
-      "summary": "Our team checks each sub's Teaching Council registration and adds our tick of approval to their profile.",
+      "title": "Tidy up your pending approvals",
+      "status": "in-development",
+      "icon": "list",
+      "summary": "Clear old requests out of your pending approvals, so the list only shows the people you still need to look at.",
       "points": [
-        "Number, name and expiry checked against the register",
-        "Subs who pass get the ClassCover TCN Verified tick",
-        "You still approve every sub onto your list"
+        "Remove anyone you've decided not to add",
+        "Spot new requests faster"
       ]
     },
     {
-      "title": "ClassCover TCN Verified filter",
-      "origin": "feedback",
-      "status": "in-design",
-      "icon": "filter",
-      "summary": "Find subs with a checked registration at a glance.",
+      "title": "Save your classroom teachers",
+      "status": "in-development",
+      "icon": "users",
+      "summary": "Add your classroom teachers once, then pick who's away when you make a booking instead of typing their name every time.",
       "points": [
-        "Filter Find New to show only subs with the ClassCover TCN Verified tick",
-        "Fewer profiles to open before you invite"
+        "Add as many classroom teachers as you need",
+        "Choose the teacher who's away in a tap when you book"
+      ]
+    },
+    {
+      "title": "Sub call outs",
+      "status": "in-development",
+      "icon": "call",
+      "summary": "Let subs and SNAs near you know you're looking to grow your list. The ones keen to join more school lists reply, and you add them on the spot.",
+      "points": [
+        "Post a call out whenever you need more subs or SNAs on your list",
+        "See each reply with their profile and any documents they've shared",
+        "Add them to your list in one click and book them straight away"
       ]
     },
     {
@@ -505,7 +502,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         "See your list of approved subs and SNAs",
         "Approve new people who ask to join your list"
       ],
-      "link": { "href": "/schools/app/", "label": "Get the app" }
+      "link": {
+        "href": "/schools/app/",
+        "label": "Get the app"
+      }
     },
     {
       "title": "School sign-up by roll number",
@@ -544,7 +544,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       phone: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
       school: '<path d="m3 10 9-6 9 6"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
       call: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
-      desktop: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>'
+      desktop: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>',
+      list: '<path d="M11 6h10"/><path d="M11 12h10"/><path d="M11 18h10"/><path d="m3 6 1.5 1.5L7 5"/><path d="m3 12 1.5 1.5L7 11"/><path d="m3 18 1.5 1.5L7 17"/>',
+      users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'
     };
     var LABELS = { 'up-next': 'Up next', 'in-development': 'In development', 'in-testing': 'In testing', 'in-design': 'In design', 'planned': 'Planned', 'released': 'Released' };
     var ORIGINS = { planned: 'Already on our roadmap', feedback: 'Added from your feedback' };
