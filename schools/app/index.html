@@ -138,7 +138,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         radial-gradient(900px 520px at 92% -8%, rgba(190,118,244,.40), transparent 60%),
         radial-gradient(760px 560px at -12% 108%, rgba(123,92,193,.46), transparent 60%),
         linear-gradient(160deg, var(--deep) 0%, var(--purple) 72%);
-      padding: calc(var(--nav-h) + 64px) 0 120px;
+      padding: calc(var(--nav-h) + 64px) 0 96px;
     }
     .ap-hero::before {
       content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -244,15 +244,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .ap-toast span { display: block; font-size: 12px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
     .ap-toast small { margin-left: auto; font-size: 11px; color: #8A8698; padding-left: 6px; }
 
-    /* ── Promo video (pulls up into the hero) ── */
-    .ap-promo { position: relative; z-index: 3; margin-top: -72px; }
+    /* ── Video frame ── */
     .ap-frame {
       position: relative; aspect-ratio: 16 / 9; width: 100%;
       border-radius: 24px; overflow: hidden; background: #140636;
       box-shadow: 0 34px 80px rgba(34,7,94,.28), 0 0 0 1px rgba(58,12,163,.08);
     }
     .ap-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .ap-promo .ap-frame { max-width: 980px; margin: 0 auto; }
 
     /* Placeholder shown on localhost only, until a Vimeo link is added */
     .ap-ph {
@@ -367,14 +365,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .ap-js .ap-reveal.is-in { opacity: 1; transform: none; }
 
     @media (max-width: 979px) {
-      .ap-hero { padding-bottom: 112px; }
+      .ap-hero { padding-bottom: 80px; }
       .ap-toast { left: 50%; margin-left: -134px; top: -26px; }
       .ap-phone { transform: none; }
     }
     @media (max-width: 760px) {
       .ap-section { padding: 80px 0; }
       .ap-today { padding-top: 88px; }
-      .ap-promo { margin-top: -64px; }
       .ap-frame { border-radius: 18px; }
       .ap-steplist { grid-template-columns: 1fr; gap: 44px; }
       .ap-steplist::before { top: 34px; bottom: 34px; left: 50%; right: auto; width: 2px; height: auto; background: repeating-linear-gradient(180deg, #CDBFEF 0 8px, transparent 8px 16px); display: none; }
@@ -491,18 +488,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
-    <!-- ===== PROMO VIDEO =====
-         To add the promo: paste its Vimeo link or ID into data-vimeo below
-         (e.g. "1234567890" or "https://vimeo.com/1234567890/abcdef1234" for an unlisted video).
-         While it is empty the section shows a marked placeholder on localhost and is hidden on the live site. -->
-    <section class="ap-promo" data-video-section="promo">
-      <div class="ap-wrap">
-        <div class="ap-frame ap-reveal" data-vimeo="" data-title="ClassCover for schools: book your sub from your phone">
-          <div class="ap-ph"><span class="ap-ph-tag">Placeholder</span><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span><b>Promo video, 16:9</b><code>Add the Vimeo link to data-vimeo on this frame</code></div>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== WHAT YOU CAN DO TODAY ===== -->
     <section class="ap-section ap-today">
       <div class="ap-wrap ap-today-grid">
@@ -539,6 +524,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
+    <!-- ===== TRAINING VIDEO =====
+         To add the training video: paste its Vimeo link or ID into data-vimeo below.
+         While it is empty the section shows a marked placeholder on localhost and is hidden on the live site
+         (the hero "See how to book" link hides with it). -->
+    <section class="ap-section ap-train" id="how-it-works" data-video-section="training">
+      <div class="ap-wrap ap-train-grid">
+        <div class="ap-reveal">
+          <p class="ap-len"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 min 35</p>
+          <h2 class="ap-h2">See how to book from your phone</h2>
+          <p class="ap-intro">Louise walks you through a booking in the app, from start to finish.</p>
+          <ul class="ap-covers">
+            <li>Setting the day, the times and the role</li>
+            <li>Choosing people from your list</li>
+            <li>Sending all at once or one at a time</li>
+            <li>Seeing who's accepted</li>
+          </ul>
+        </div>
+        <div class="ap-frame ap-reveal" data-vimeo="" data-title="How to book a sub from the ClassCover app">
+          <div class="ap-ph"><span class="ap-ph-tag">Placeholder</span><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span><b>Training video, 2:35, Louise</b><code>Add the Vimeo link to data-vimeo on this frame</code></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== STEPS ===== -->
     <section class="ap-section ap-steps">
       <div class="ap-wrap">
@@ -563,29 +571,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <p>Allow notifications when the app asks, so you hear the moment someone accepts.</p>
           </li>
         </ol>
-      </div>
-    </section>
-
-    <!-- ===== TRAINING VIDEO =====
-         To add the training video: paste its Vimeo link or ID into data-vimeo below.
-         While it is empty the section shows a marked placeholder on localhost and is hidden on the live site
-         (the hero "See how to book" link hides with it). -->
-    <section class="ap-section ap-train" id="how-it-works" data-video-section="training">
-      <div class="ap-wrap ap-train-grid">
-        <div class="ap-reveal">
-          <p class="ap-len"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 min 35</p>
-          <h2 class="ap-h2">See how to book from your phone</h2>
-          <p class="ap-intro">Louise walks you through a booking in the app, from start to finish.</p>
-          <ul class="ap-covers">
-            <li>Setting the day, the times and the role</li>
-            <li>Choosing people from your list</li>
-            <li>Sending all at once or one at a time</li>
-            <li>Seeing who's accepted</li>
-          </ul>
-        </div>
-        <div class="ap-frame ap-reveal" data-vimeo="" data-title="How to book a sub from the ClassCover app">
-          <div class="ap-ph"><span class="ap-ph-tag">Placeholder</span><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span><b>Training video, 2:35, Louise</b><code>Add the Vimeo link to data-vimeo on this frame</code></div>
-        </div>
       </div>
     </section>
 
