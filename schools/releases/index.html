@@ -146,6 +146,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .rl-points li { position: relative; padding-left: 20px; font-size: 14px; color: #3F3C52; line-height: 1.5; }
     .rl-points li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 7px; height: 7px; border-radius: 2px; background: var(--lilac); transform: rotate(45deg); }
 
+    .rl-link { position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 14px; font-weight: 600; color: #fff !important; background: var(--purple); border-radius: 99px; padding: 10px 18px; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+    .rl-link:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(58,12,163,.25); }
+    .rl-link svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
     .rl-status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 99px; white-space: nowrap; }
     .rl-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
     .rl-status.is-in-testing { background: #EFEAFB; color: var(--purple); }
@@ -425,6 +428,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   status: "up-next" | "in-development" | "in-testing" | "in-design" | "planned" | "released"
   origin: "planned" (was already on our roadmap) | "feedback" (new, based on school feedback) | leave out for no tag
   icon:   "doc" | "msg" | "shield" | "filter" | "phone" | "school" | "desktop"
+  link:   optional { "href": "/page/", "label": "Button text" } shown as a button under the points
   ================================================================
   -->
   <script type="application/json" id="rl-data">
@@ -453,17 +457,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         "Post a call out whenever you need more subs or SNAs on your list",
         "Subs reply with their Teaching Council e-card, Garda vetting disclosure, Statutory Declaration and Children First certificate",
         "Add them to your list in one click and book them straight away"
-      ]
-    },
-    {
-      "title": "School mobile app",
-      "origin": "planned",
-      "status": "in-development",
-      "icon": "phone",
-      "summary": "ClassCover for schools, on your phone.",
-      "points": [
-        "Book subs when you're away from your desk",
-        "Message subs and SNAs on the go"
       ]
     },
     {
@@ -500,6 +493,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         "Filter Find New to show only subs with the ClassCover TCN Verified tick",
         "Fewer profiles to open before you invite"
       ]
+    },
+    {
+      "title": "School mobile app",
+      "status": "released",
+      "released": "December 2026",
+      "icon": "phone",
+      "summary": "ClassCover for schools, on your phone. It's the same ClassCover app your subs use, and you log in with your usual school details.",
+      "points": [
+        "Book subs and SNAs when you're away from your desk",
+        "See your list of approved subs and SNAs",
+        "Approve new people who ask to join your list"
+      ],
+      "link": { "href": "/schools/app/", "label": "Get the app" }
     },
     {
       "title": "School sign-up by roll number",
@@ -568,7 +574,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         '</div>' +
         '<h3>' + esc(item.title) + '</h3>' +
         '<p class="rl-sum">' + esc(item.summary || '') + '</p>' +
-        (points ? '<ul class="rl-points">' + points + '</ul>' : '');
+        (points ? '<ul class="rl-points">' + points + '</ul>' : '') +
+        (item.link && item.link.href ? '<a class="rl-link" href="' + esc(item.link.href) + '">' + esc(item.link.label || 'Find out more') + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>' : '');
       return '<article class="rl-card' + (opts.featured ? ' is-featured' : '') + (demo ? ' has-demo' : '') + '" style="--i:' + i + '">' +
         (opts.num ? '<span class="rl-num" aria-hidden="true">' + (opts.num < 10 ? '0' : '') + opts.num + '</span>' : '') +
         (demo ? '<div>' + body + '</div>' + CHAT : body) +
