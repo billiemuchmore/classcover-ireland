@@ -452,6 +452,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       background-clip: text;
       color: transparent;
     }
+    /* The same congratulations, as Gaeilge. Hairlines either side
+       make it read as a pair with the English heading above. */
+    .ms-winners .ms-section-head .ms-win-ga {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 20px auto 0;
+      max-width: none;
+      color: #F6D9FF;
+      font-size: clamp(19px, 2.3vw, 25px);
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -.01em;
+    }
+    .ms-win-ga::before,
+    .ms-win-ga::after {
+      content: "";
+      flex: 0 0 44px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(194,145,252,.9));
+    }
+    .ms-win-ga::after { transform: scaleX(-1); }
     .ms-winners .ms-section-head p {
       color: rgba(255,255,255,.82);
       font-size: 17.5px;
@@ -599,6 +622,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
     @media (max-width: 639px) {
       .ms-winners { padding: 84px 0 90px; }
+      .ms-win-ga::before, .ms-win-ga::after { display: none; }
       .ms-win-crest { width: 76px; height: 76px; }
       .ms-win-crest::before { inset: -20px; }
     }
@@ -948,6 +972,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="ms-section-head">
           <span class="ms-kicker ms-kicker-dark">The prize draw</span>
           <h2><em>Congratulations</em> to our winners!</h2>
+          <p class="ms-win-ga" lang="ga">Comhghairdeas leis na buaiteoirí!</p>
           <p>Every school that took part went into the draw. Thank you to every principal and teacher who gave us their morning.</p>
         </div>
         <div class="ms-win-grid">
