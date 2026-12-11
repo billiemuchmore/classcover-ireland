@@ -3127,3 +3127,46 @@ html.hsm-lock { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .report-strip-card, .report-strip-cover, .report-strip-btn svg { transition: none; }
 }
+
+/* ============================================================
+   REPORT CTA INSIDE A BLOG POST (big version of .report-strip-card)
+   ============================================================ */
+.post-body .report-cta {
+  grid-template-columns: 1fr;
+  justify-items: start;
+  gap: 0;
+  max-width: none;
+  margin: 40px 0 44px;
+  padding: 36px 30px 34px;
+  border-radius: 26px;
+  color: #ffffff;
+  text-decoration: none;
+}
+.post-body .report-cta:hover { text-decoration: none; }
+.post-body .report-cta .report-strip-cover {
+  width: 132px;
+  margin: 0 0 24px 6px;
+  grid-row: auto;
+  transform: rotate(-6deg);
+}
+.post-body .report-cta .report-strip-kicker { font-size: 12px; margin-bottom: 10px; }
+.post-body .report-cta .report-strip-title { font-size: clamp(24px, 3.4vw, 32px); margin-bottom: 10px; }
+.post-body .report-cta .report-strip-text { display: block; font-size: 16px; margin-bottom: 24px; }
+.post-body .report-cta .report-strip-btn {
+  grid-column: auto;
+  justify-self: start;
+  background: #ffffff;
+  color: #3A0CA3;
+  padding: 15px 26px;
+  font-size: 16px;
+}
+.post-body .report-cta .report-strip-btn svg { width: 18px; height: 18px; }
+@media (min-width: 640px) {
+  .post-body .report-cta {
+    grid-template-columns: 150px 1fr;
+    column-gap: 34px;
+    align-items: center;
+    padding: 38px 40px 38px 44px;
+  }
+  .post-body .report-cta .report-strip-cover { width: 150px; margin: 0; grid-row: span 2; }
+}
