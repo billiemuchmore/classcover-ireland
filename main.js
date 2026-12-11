@@ -447,6 +447,26 @@
       var a = e.target.closest('a[href*="apps.apple.com"], a[href*="play.google.com"]');
       if (!a) return;
       var store = /apps\.apple\.com/.test(a.href) ? 'ios' : 'android';
+      // School app downloads (/schools/app/) are not a sub/SNA lead. They get
+      // their own GA4 event and never fire app_store_click or Meta "Lead".
+      if (a.getAttribute('data-app-audience') === 'school') {
+        var schoolKey = 'cc_school_store_click_' + store;
+        try {
+          if (sessionStorage.getItem(schoolKey)) return;
+          sessionStorage.setItem(schoolKey, '1');
+        } catch (err) {}
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'school_app_store_click', {
+            event_category: 'app',
+            event_label: store,
+            store: store,
+            page_path: location.pathname
+          });
+        }
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'school_app_store_click', store: store });
+        return;
+      }
       var onceKey = 'cc_store_click_' + store;
       var repeat = false;
       try {
